@@ -21,13 +21,13 @@ export function FormSplitBill({ selectedFriend, onSplitBill }) {
         onChange={(e) => setBill(e.target.value)}
       />
       <label>👩‍🦰Your expense</label>
-      <input
+       <input
         type="text"
         value={paidByUser}
         onChange={(e) =>
-          setPaidByUser(e.target.value) > bill
-            ? paidByUser
-            : setPaidByUser(e.target.value)
+          setPaidByUser(
+            Number(e.target.value) > bill ? paidByUser : Number(e.target.value),
+          )
         }
       />
       <label>👩‍🦰{selectedFriend.name}'s expense</label>
